@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#ff6b9d">
+    <title>С 8 Марта! 💐</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Caveat:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 25%, #f8b500 50%, #6c5ce7 75%, #a29bfe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 50px 40px;
+            max-width: 90vw;
+            width: 600px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 25px 80px rgba(0,0,0,0.3),
+                0 0 0 1px rgba(255,255,255,0.1),
+                inset 0 0 80px rgba(255,255,255,0.1);
+            position: relative;
+            z-index: 10;
+            animation: appear 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+
+        @keyframes appear {
+            0% {
+                opacity: 0;
+                transform: perspective(1000px) rotateX(-30deg) translateY(100px) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+            }
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff6b9d, #feca57, #48dbfb, #ff9ff3);
+            border-radius: 42px;
+            z-index: -1;
+            opacity: 0.5;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: blur(20px) opacity(0.5); }
+            50% { filter: blur(30px) opacity(0.8); }
+        }
+
+        .tulip-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        .tulip {
+            font-size: 100px;
+            animation: bounceRotate 3s ease-in-out infinite;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+            display: inline-block;
+        }
+
+        @keyframes bounceRotate {
+            0%, 100% { 
+                transform: translateY(0) rotate(-5deg) scale(1); 
+            }
+            25% { 
+                transform: translateY(-15px) rotate(5deg) scale(1.1); 
+            }
+            50% { 
+                transform: translateY(-25px) rotate(-5deg) scale(1.05); 
+            }
+            75% { 
+                transform: translateY(-10px) rotate(5deg) scale(1.1); 
+            }
+        }
+
+        .sparkles-around {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150%;
+            height: 150%;
+            pointer-events: none;
+        }
+
+        .sparkle-orb {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle, #fff 0%, #ffd700 50%, transparent 70%);
+            border-radius: 50%;
+            animation: orbit 4s linear infinite;
+        }
+
+        @keyframes orbit {
+            0% { transform: rotate(0deg) translateX(60px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(60px) rotate(-360deg); }
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            background: linear-gradient(135deg, #fff 0%, #ffeaa7 50%, #fab1a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            font-weight: 700;
+            text-shadow: 0 0 40px rgba(255,255,255,0.3);
+            animation: titlePulse 2s ease-in-out infinite;
+            font-family: 'Pacifico', cursive;
+            line-height: 1.2;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(255,255,255,0.4)); }
+            50% { filter: drop-shadow(0 0 40px rgba(255,255,255,0.8)); }
+        }
+
+        .message-container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: translateZ(20px);
+        }
+
+        .message {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(1.3rem, 4vw, 1.9rem);
+            color: #2d3436;
+            line-height: 1.7;
+            font-weight: 700;
+        }
+
+        .hearts-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .heart-emoji {
+            font-size: clamp(35px, 8vw, 50px);
+            animation: heartBeat 1.2s ease-in-out infinite;
+            filter: drop-shadow(0 5px 10px rgba(255,0,100,0.3));
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .heart-emoji:hover, .heart-emoji:active {
+            transform: scale(1.3);
+        }
+
+        .heart-emoji:nth-child(2) { animation-delay: 0.2s; }
+        .heart-emoji:nth-child(3) { animation-delay: 0.4s; }
+        .heart-emoji:nth-child(4) { animation-delay: 0.6s; }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+        }
+
+        .signature {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(1.5rem, 5vw, 2.2rem);
+            color: #fff;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .signature-bottom-right {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            padding: 10px 15px;
+            font-family: 'Caveat', cursive;
+            font-size: 1rem;
+            color: #fff;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        /* Countdown timer */
+        .countdown {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            padding: 10px 15px;
+            font-family: 'Caveat', cursive;
+            font-size: 1rem;
+            color: white;
+            z-index: 1000;
+            text-align: center;
+        }
+
+        .countdown-numbers {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffeaa7;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        /* Loading screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #6c5ce7 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-flower {
+            font-size: 100px;
+            animation: spinBounce 1s ease-in-out infinite;
+        }
+
+        @keyframes spinBounce {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+        }
+
+        .loading-text {
+            color: white;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.5rem;
+            margin-top: 20px;
+        }
+
+        .loading-progress {
+            width: 200px;
+            height: 4px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 2px;
+            margin: 20px auto;
+            overflow: hidden;
+        }
+
+        .loading-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #fff, #ffeaa7);
+            border-radius: 2px;
+            animation: progressLoad 1.5s ease-out forwards;
+        }
+
+        @keyframes progressLoad {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* Fireworks */
+        .firework {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Confetti */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            opacity: 0;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translateY(-100px) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(720deg);
+            }
+        }
+
+        /* Touch feedback */
+        .touch-feedback {
+            position: fixed;
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            animation: touchRipple 0.6s ease-out forwards;
+        }
+
+        @keyframes touchRipple {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            .card {
+                padding: 35px 25px;
+                border-radius: 30px;
+            }
+            
+            .card::before {
+                border-radius: 32px;
+            }
+            
+            .message-container {
+                padding: 20px;
+                border-radius: 20px;
+            }
+            
+            .tulip {
+                font-size: 80px;
+            }
+            
+            .countdown {
+                font-size: 0.85rem;
+                padding: 8px 12px;
+                top: 10px;
+                right: 10px;
+            }
+            
+            .countdown-numbers {
+                font-size: 1.1rem;
+            }
+            
+            .signature-bottom-right {
+                font-size: 0.85rem;
+                padding: 8px 12px;
+                bottom: 10px;
+                right: 10px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .card {
+                padding: 60px 50px;
+            }
+            
+            .tulip {
+                font-size: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-screen" id="loading">
+        <div style="text-align: center;">
+            <div class="loading-flower">🌸</div>
+            <p class="loading-text">Загрузка поздравления...</p>
+            <div class="loading-progress">
+                <div class="loading-progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="countdown" id="countdown">
+        <div>ДО СЛЕДУЮЩЕГО 8 МАРТА:</div>
+        <div class="countdown-numbers" id="countdownNumbers">--д --ч --м --с</div>
+    </div>
+
+    <div class="card" id="card">
+        <div class="tulip-container">
+            <div class="tulip">🌷</div>
+            <div class="sparkles-around">
+                <div class="sparkle-orb" style="animation-delay: 0s;"></div>
+                <div class="sparkle-orb" style="animation-delay: 0.6s;"></div>
+                <div class="sparkle-orb" style="animation-delay: 1.2s;"></div>
+                <div class="sparkle-orb" style="animation-delay: 1.8s;"></div>
+                <div class="sparkle-orb" style="animation-delay: 2.4s;"></div>
+                <div class="sparkle-orb" style="animation-delay: 3s;"></div>
+            </div>
+        </div>
+        
+        <h1>С 8 Марта!</h1>
+        
+        <div class="message-container">
+            <p class="message">
+                🌸 Пусть этот весенний день принесёт тебе радость, тепло и улыбки!<br><br>
+                💫 Желаю счастья, любви, красоты и исполнения всех мечт!<br><br>
+                ✨ Ты прекрасна, невероятна и достойна всего самого лучшего!
+            </p>
+        </div>
+        
+        <div class="hearts-row">
+            <span class="heart-emoji">💕</span>
+            <span class="heart-emoji">✨</span>
+            <span class="heart-emoji">🌹</span>
+            <span class="heart-emoji">❤️</span>
+        </div>
+    </div>
+    
+    <div class="signature-bottom-right">ОТ ВСЕГО СЕРДЦА, ЭЛИБАЕВ 💐</div>
+    
+    <div class="confetti-container" id="confetti"></div>
+
+    <script>
+        // Loading screen - hide after page loads with celebration
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+                
+                // Celebration fireworks after load
+                setTimeout(() => {
+                    const w = window.innerWidth;
+                    const h = window.innerHeight;
+                    createFirework(w * 0.2, h * 0.3);
+                    setTimeout(() => createFirework(w * 0.8, h * 0.3), 300);
+                    setTimeout(() => createFirework(w * 0.5, h * 0.2), 600);
+                    setTimeout(() => {
+                        createFirework(w * 0.3, h * 0.4);
+                        createFirework(w * 0.7, h * 0.4);
+                    }, 900);
+                }, 500);
+            }, 1500);
+        });
+
+        // Fireworks effect
+        function createFirework(x, y) {
+            const colors = ['#ff6b9d', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff', '#5f27cd'];
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'firework';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                document.body.appendChild(particle);
+                
+                const angle = (Math.PI * 2 * i) / particleCount;
+                const velocity = Math.random() * 200 + 100;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+                
+                particle.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${tx}px, ${ty}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: 1000 + Math.random() * 500,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                }).onfinish = () => particle.remove();
+            }
+        }
+
+        // Confetti burst
+        function createConfetti(x, y) {
+            const confettiContainer = document.getElementById('confetti');
+            const confettiColors = ['#ff6b9d', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff', '#5f27cd', '#00d2d3'];
+            
+            for (let i = 0; i < 20; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = x + 'px';
+                confetti.style.top = y + 'px';
+                confetti.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                confetti.style.animation = `confettiFall ${Math.random() * 1 + 1}s ease-out forwards`;
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                const angle = (Math.PI * 2 * i) / 20;
+                const velocity = Math.random() * 150 + 50;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity - 100;
+                
+                confetti.animate([
+                    { transform: `translate(0, 0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translate(${tx}px, ${ty}px) rotate(${Math.random() * 720}deg)`, opacity: 1 },
+                    { transform: `translate(${tx}px, ${ty + 300}px) rotate(${Math.random() * 1440}deg)`, opacity: 0 }
+                ], {
+                    duration: 1500 + Math.random() * 500,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                }).onfinish = () => confetti.remove();
+                
+                confettiContainer.appendChild(confetti);
+            }
+        }
+
+        // Heart click handlers with fireworks
+        document.querySelectorAll('.heart-emoji').forEach(heart => {
+            heart.addEventListener('click', (e) => {
+                const rect = heart.getBoundingClientRect();
+                createFirework(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                createConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                
+                if (navigator.vibrate) {
+                    navigator.vibrate([50, 100, 50]);
+                }
+            });
+        });
+
+        // Tap anywhere on card for surprise
+        document.getElementById('card').addEventListener('click', (e) => {
+            if (e.target.closest('.message-container') || e.target === e.currentTarget) {
+                createConfetti(e.clientX, e.clientY);
+            }
+        });
+
+        // Double click for mega fireworks
+        let lastClick = 0;
+        document.body.addEventListener('click', (e) => {
+            const now = Date.now();
+            if (now - lastClick < 300) {
+                createFirework(e.clientX, e.clientY);
+                setTimeout(() => createFirework(e.clientX + 50, e.clientY - 50), 100);
+                setTimeout(() => createFirework(e.clientX - 50, e.clientY - 50), 200);
+                
+                if (navigator.vibrate) {
+                    navigator.vibrate([50, 50, 50, 50, 100]);
+                }
+            }
+            lastClick = now;
+        });
+
+        // Spacebar for random fireworks
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                createFirework(Math.random() * w, Math.random() * h * 0.5);
+            }
+        });
+
+        // Auto fireworks every 10 seconds
+        setInterval(() => {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            createFirework(Math.random() * w, Math.random() * h * 0.4);
+        }, 10000);
+
+        // Touch feedback
+        document.addEventListener('touchstart', (e) => {
+            const touch = e.touches[0];
+            const ripple = document.createElement('div');
+            ripple.className = 'touch-feedback';
+            ripple.style.left = touch.clientX - 25 + 'px';
+            ripple.style.top = touch.clientY - 25 + 'px';
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        });
+
+        // 3D tilt effect on card (desktop only)
+        const card = document.getElementById('card');
+        
+        if (!window.matchMedia('(pointer: coarse)').matches) {
+            document.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                const rotateX = (y / rect.height) * -15;
+                const rotateY = (x / rect.width) * 15;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            document.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+            });
+        }
+
+        // Countdown timer to next 8 March
+        function updateCountdown() {
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            let nextMarch8 = new Date(currentYear, 2, 8);
+            
+            if (now > nextMarch8) {
+                nextMarch8 = new Date(currentYear + 1, 2, 8);
+            }
+            
+            const diff = nextMarch8 - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('countdownNumbers').textContent = 
+                `${days}д ${hours}ч ${minutes}м ${seconds}с`;
+        }
+        
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Visibility API - pause expensive animations when hidden
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                document.body.style.animationPlayState = 'paused';
+            } else {
+                document.body.style.animationPlayState = 'running';
+            }
+        });
+    </script>
+</body>
+</html>
